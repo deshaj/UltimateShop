@@ -1,0 +1,18 @@
+prefix: "&8[&#4AF3FF UltimateShops &8]&r"
+
+shop-not-found: "{prefix} &cShop not found!"
+section-not-found: "{prefix} &cSection not found!"
+no-permission: "{prefix} &cYou don't have permission!"
+player-only: "{prefix} &cThis command is for players only!"
+reloaded: "{prefix} &aPlugin reloaded successfully!"
+
+insufficient-funds: "{prefix} &cYou need &e${amount} &cto buy this item!"
+purchase-success: "{prefix} &aYou bought &e{amount}x {item} &afor &e${price}&a!"
+sell-success: "{prefix} &aYou sold &e{amount}x {item} &afor &e${price}&a!"
+sell-disabled: "{prefix} &cYou cannot sell this item!"
+buy-disabled: "{prefix} &cYou cannot buy this item!"
+no-items-to-sell: "{prefix} &cYou don't have any items to sell!"
+inventory-full: "{prefix} &cYour inventory is full!"
+
+shop-list-header: "{prefix} &7Available shops:"
+shop-list-entry: "&8 • &f{shop} &7- &a/shop open {id}"

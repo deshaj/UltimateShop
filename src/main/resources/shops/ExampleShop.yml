@@ -1,0 +1,8 @@
+id: ExampleShop
+display-name: "&#FFD700Example Shop"
+inventory: ExampleShop
+size: 54
+
+commands:
+  - exampleshop
+  - eshop

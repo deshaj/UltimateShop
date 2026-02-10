@@ -1,0 +1,21 @@
+name: UltimateShops
+version: 1.0.0
+main: com.ultimateshops.UltimateShops
+api-version: 1.13
+author: YourName
+description: A flexible multi-shop system with unlimited shops and sections
+depend: [Vault]
+
+commands:
+  shop:
+    description: Open shops
+    usage: /shop [open|list|reload] [shop]
+    permission: ultimateshops.use
+
+permissions:
+  ultimateshops.use:
+    description: Allow use of shop commands
+    default: true
+  ultimateshops.admin:
+    description: Allow admin commands
+    default: op

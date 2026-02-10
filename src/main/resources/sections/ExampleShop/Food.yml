@@ -1,0 +1,53 @@
+title: "&#FF6347Food Items"
+size: 27
+
+back-button:
+  enabled: true
+  slot: 22
+
+items:
+  apple:
+    slot: 11
+    type: ITEM
+    material: APPLE
+    amount: 1
+    name: "&cApple"
+    lore:
+      - "&7A delicious apple"
+      - ""
+      - "&aLeft-Click: &7Buy 1 for &e$10"
+      - "&aRight-Click: &7Sell 1 for &e$5"
+      - "&aShift-Click: &7Buy/Sell 64"
+    prices:
+      buy: 10
+      sell: 5
+      
+  bread:
+    slot: 13
+    type: ITEM
+    material: BREAD
+    amount: 1
+    name: "&6Bread"
+    lore:
+      - "&7Fresh baked bread"
+      - ""
+      - "&aLeft-Click: &7Buy 1 for &e$15"
+      - "&aRight-Click: &7Sell 1 for &e$7"
+    prices:
+      buy: 15
+      sell: 7
+      
+  cooked_beef:
+    slot: 15
+    type: ITEM
+    material: COOKED_BEEF
+    amount: 1
+    name: "&cSteak"
+    lore:
+      - "&7Cooked to perfection"
+      - ""
+      - "&aLeft-Click: &7Buy 1 for &e$20"
+      - "&cSelling: &7Disabled"
+    prices:
+      buy: 20
+      sell: -1
