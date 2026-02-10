@@ -14,6 +14,7 @@ import net.milkbowl.vault.economy.Economy;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
+import org.bukkit.event.inventory.InventoryOpenEvent;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 import java.util.Arrays;
@@ -40,6 +41,12 @@ public class SectionGUI extends InventoryGUI {
     }
     
     @Override
+    public void onOpen(InventoryOpenEvent event) {
+        plugin.getConfigManager().playSound((Player) event.getPlayer(), "gui-open");
+        super.onOpen(event);
+    }
+    
+    @Override
     public void decorate(Player player) {
         for (Map.Entry<Integer, ShopItem> entry : section.getItems().entrySet()) {
             int slot = entry.getKey();
@@ -55,6 +62,7 @@ public class SectionGUI extends InventoryGUI {
             this.addButton(section.getBackButtonSlot(), new InventoryButton()
                 .creator(p -> createBackButton())
                 .consumer(event -> {
+                    plugin.getConfigManager().playSound(player, "click");
                     ShopGUI shopGUI = new ShopGUI(plugin, shop);
                     plugin.getGuiManager().openGUI(shopGUI, player);
                 })
@@ -83,6 +91,7 @@ public class SectionGUI extends InventoryGUI {
         if (shopItem.getType() == ItemType.ITEM) {
             handleItemTransaction(event, shopItem, player);
         } else if (shopItem.getType() == ItemType.COMMAND) {
+            plugin.getConfigManager().playSound(player, "click");
             for (String command : shopItem.getCommands()) {
                 Bukkit.dispatchCommand(Bukkit.getConsoleSender(), 
                     command.replace("{player}", player.getName()));
@@ -100,6 +109,7 @@ public class SectionGUI extends InventoryGUI {
         
         if (event.isLeftClick()) {
             if (shopItem.getBuyPrice() <= 0) {
+                plugin.getConfigManager().playSound(player, "error");
                 player.sendMessage(plugin.getConfigManager().getMessage("buy-disabled"));
                 return;
             }
@@ -107,12 +117,14 @@ public class SectionGUI extends InventoryGUI {
             double totalPrice = shopItem.getBuyPrice() * multiplier;
             
             if (economy.getBalance(player) < totalPrice) {
+                plugin.getConfigManager().playSound(player, "error");
                 player.sendMessage(plugin.getConfigManager().getMessage("insufficient-funds",
                     "{amount}", String.format("%.2f", totalPrice)));
                 return;
             }
             
             if (!hasInventorySpace(player)) {
+                plugin.getConfigManager().playSound(player, "error");
                 player.sendMessage(plugin.getConfigManager().getMessage("inventory-full"));
                 return;
             }
@@ -123,6 +135,7 @@ public class SectionGUI extends InventoryGUI {
             itemToGive.setAmount(shopItem.getAmount() * multiplier);
             player.getInventory().addItem(itemToGive);
             
+            plugin.getConfigManager().playSound(player, "buy-success");
             player.sendMessage(plugin.getConfigManager().getMessage("purchase-success",
                 "{amount}", String.valueOf(shopItem.getAmount() * multiplier),
                 "{item}", shopItem.getName(),
@@ -133,6 +146,7 @@ public class SectionGUI extends InventoryGUI {
             
         } else if (event.isRightClick()) {
             if (shopItem.getSellPrice() <= 0) {
+                plugin.getConfigManager().playSound(player, "error");
                 player.sendMessage(plugin.getConfigManager().getMessage("sell-disabled"));
                 return;
             }
@@ -144,6 +158,7 @@ public class SectionGUI extends InventoryGUI {
             
             int itemsToSell = countItems(player, compareItem.getType(), multiplier);
             if (itemsToSell == 0) {
+                plugin.getConfigManager().playSound(player, "error");
                 player.sendMessage(plugin.getConfigManager().getMessage("no-items-to-sell"));
                 return;
             }
@@ -153,6 +168,7 @@ public class SectionGUI extends InventoryGUI {
             removeItems(player, compareItem.getType(), itemsToSell);
             economy.depositPlayer(player, totalPrice);
             
+            plugin.getConfigManager().playSound(player, "sell-success");
             player.sendMessage(plugin.getConfigManager().getMessage("sell-success",
                 "{amount}", String.valueOf(itemsToSell),
                 "{item}", shopItem.getName(),

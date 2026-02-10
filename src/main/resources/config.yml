@@ -1,2 +1,10 @@
 debug: false
 prefix: "&8[&#4AF3FF UltimateShops &8]&r"
+
+sounds:
+  enabled: true
+  gui-open: "BLOCK_CHEST_OPEN"
+  buy-success: "ENTITY_PLAYER_LEVELUP"
+  sell-success: "ENTITY_EXPERIENCE_ORB_PICKUP"
+  error: "ENTITY_VILLAGER_NO"
+  click: "UI_BUTTON_CLICK"

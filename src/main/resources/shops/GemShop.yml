@@ -1,0 +1,8 @@
+id: GemShop
+display-name: "&#00FFFFGem Shop"
+inventory: GemShop
+size: 54
+
+commands:
+  - gemshop
+  - gems

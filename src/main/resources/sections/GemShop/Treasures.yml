@@ -1,0 +1,160 @@
+title: "&#00FFFF✦ Treasures & Gems ✦"
+size: 54
+
+back-button:
+  enabled: true
+  slot: 49
+
+items:
+  diamond:
+    slot: 11
+    type: ITEM
+    material: DIAMOND
+    amount: 1
+    name: "&#00FFFFDiamond"
+    lore:
+      - "&7A precious gem"
+      - ""
+      - "&aLeft-Click: &7Buy 1 for &e$500"
+      - "&cSelling: &7Disabled"
+      - "&aShift-Click: &7Buy 64"
+    prices:
+      buy: 500
+      sell: -1
+      
+  emerald:
+    slot: 12
+    type: ITEM
+    material: EMERALD
+    amount: 1
+    name: "&#00FF00Emerald"
+    lore:
+      - "&7A rare green gem"
+      - ""
+      - "&aLeft-Click: &7Buy 1 for &e$750"
+      - "&cSelling: &7Disabled"
+    prices:
+      buy: 750
+      sell: -1
+      
+  gold_ingot:
+    slot: 13
+    type: ITEM
+    material: GOLD_INGOT
+    amount: 1
+    name: "&#FFD700Gold Ingot"
+    lore:
+      - "&7Shiny gold bar"
+      - ""
+      - "&aLeft-Click: &7Buy 1 for &e$200"
+      - "&cSelling: &7Disabled"
+    prices:
+      buy: 200
+      sell: -1
+      
+  iron_ingot:
+    slot: 14
+    type: ITEM
+    material: IRON_INGOT
+    amount: 1
+    name: "&#C0C0C0Iron Ingot"
+    lore:
+      - "&7Durable iron bar"
+      - ""
+      - "&aLeft-Click: &7Buy 1 for &e$100"
+      - "&cSelling: &7Disabled"
+    prices:
+      buy: 100
+      sell: -1
+      
+  nether_star:
+    slot: 15
+    type: ITEM
+    material: NETHER_STAR
+    amount: 1
+    name: "&#FFFFFFNether Star"
+    lore:
+      - "&7Dropped by the Wither"
+      - "&7Extremely rare!"
+      - ""
+      - "&aLeft-Click: &7Buy 1 for &e$5000"
+      - "&cSelling: &7Disabled"
+    prices:
+      buy: 5000
+      sell: -1
+      
+  netherite_ingot:
+    slot: 20
+    type: ITEM
+    material: NETHERITE_INGOT
+    amount: 1
+    name: "&#8B0000Netherite Ingot"
+    lore:
+      - "&7The strongest material"
+      - ""
+      - "&aLeft-Click: &7Buy 1 for &e$2500"
+      - "&cSelling: &7Disabled"
+    prices:
+      buy: 2500
+      sell: -1
+      
+  enchanted_golden_apple:
+    slot: 21
+    type: ITEM
+    material: ENCHANTED_GOLDEN_APPLE
+    amount: 1
+    name: "&#FFD700Enchanted Golden Apple"
+    lore:
+      - "&7Legendary healing fruit"
+      - ""
+      - "&aLeft-Click: &7Buy 1 for &e$1000"
+      - "&cSelling: &7Disabled"
+    prices:
+      buy: 1000
+      sell: -1
+      
+  totem_of_undying:
+    slot: 22
+    type: ITEM
+    material: TOTEM_OF_UNDYING
+    amount: 1
+    name: "&#00FF00Totem of Undying"
+    lore:
+      - "&7Saves you from death"
+      - ""
+      - "&aLeft-Click: &7Buy 1 for &e$3000"
+      - "&cSelling: &7Disabled"
+    prices:
+      buy: 3000
+      sell: -1
+      
+  dragon_egg:
+    slot: 23
+    type: ITEM
+    material: DRAGON_EGG
+    amount: 1
+    name: "&#8B00FFDragon Egg"
+    lore:
+      - "&7The ultimate trophy"
+      - "&7One of a kind!"
+      - ""
+      - "&aLeft-Click: &7Buy 1 for &e$10000"
+      - "&cSelling: &7Disabled"
+    prices:
+      buy: 10000
+      sell: -1
+      
+  elytra:
+    slot: 24
+    type: ITEM
+    material: ELYTRA
+    amount: 1
+    name: "&#FFFFFFElytra"
+    lore:
+      - "&7Wings for flying"
+      - ""
+      - "&aLeft-Click: &7Buy 1 for &e$2000"
+      - "&cSelling: &7Disabled"
+    prices:
+      buy: 2000
+      sell: -1
