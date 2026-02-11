@@ -1,0 +1,62 @@
+title: "&#8B4513✦ Decorative Blocks ✦"
+size: 54
+one-time: false
+
+back-button:
+  enabled: true
+  slot: 49
+
+items:
+  glowstone:
+    slot: 10
+    type: ITEM
+    material: GLOWSTONE
+    amount: 64
+    prices:
+      buy: 60
+      sell: 30
+      
+  sea_lantern:
+    slot: 11
+    type: ITEM
+    material: SEA_LANTERN
+    amount: 64
+    prices:
+      buy: 70
+      sell: 35
+      
+  quartz_block:
+    slot: 12
+    type: ITEM
+    material: QUARTZ_BLOCK
+    amount: 64
+    prices:
+      buy: 80
+      sell: 40
+      
+  end_stone_bricks:
+    slot: 13
+    type: ITEM
+    material: END_STONE_BRICKS
+    amount: 64
+    prices:
+      buy: 55
+      sell: 27
+      
+  prismarine:
+    slot: 14
+    type: ITEM
+    material: PRISMARINE
+    amount: 64
+    prices:
+      buy: 65
+      sell: 32
+      
+  purpur_block:
+    slot: 15
+    type: ITEM
+    material: PURPUR_BLOCK
+    amount: 64
+    prices:
+      buy: 50
+      sell: 25

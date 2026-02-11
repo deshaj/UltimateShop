@@ -9,6 +9,7 @@ import com.ultimateshops.inventory.ShopHolder;
 import com.ultimateshops.models.Section;
 import com.ultimateshops.models.Shop;
 import com.ultimateshops.models.ShopItem;
+import com.ultimateshops.utils.ColorUtil;
 import com.ultimateshops.utils.ItemBuilder;
 import net.milkbowl.vault.economy.Economy;
 import org.bukkit.Bukkit;
@@ -17,7 +18,10 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.InventoryOpenEvent;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.ItemMeta;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import java.util.Map;
 
 public class SectionGUI extends InventoryGUI {
@@ -53,8 +57,8 @@ public class SectionGUI extends InventoryGUI {
             ShopItem shopItem = entry.getValue();
             
             this.addButton(slot, new InventoryButton()
-                .creator(p -> createItemStack(shopItem))
-                .consumer(event -> handleClick(event, shopItem, player))
+                .creator(p -> createItemStack(shopItem, p, slot))
+                .consumer(event -> handleClick(event, shopItem, player, slot))
             );
         }
         
@@ -72,12 +76,58 @@ public class SectionGUI extends InventoryGUI {
         super.decorate(player);
     }
     
-    private ItemStack createItemStack(ShopItem shopItem) {
-        return new ItemBuilder(shopItem.getMaterial())
-            .amount(shopItem.getAmount())
-            .name(shopItem.getName())
-            .lore(shopItem.getLore())
-            .build();
+    private ItemStack createItemStack(ShopItem shopItem, Player player, int slot) {
+        ItemStack item = XMaterial.matchXMaterial(shopItem.getMaterial())
+            .map(XMaterial::parseItem)
+            .orElse(XMaterial.STONE.parseItem());
+            
+        if (item == null) {
+            item = new ItemStack(Material.STONE);
+        }
+        
+        item.setAmount(shopItem.getAmount());
+        
+        ItemMeta meta = item.getItemMeta();
+        if (meta != null) {
+            String itemName = item.getType().toString().replace("_", " ").toLowerCase();
+            itemName = itemName.substring(0, 1).toUpperCase() + itemName.substring(1);
+            meta.setDisplayName(ColorUtil.translate("&#FFD700" + itemName));
+            
+            List<String> lore = new ArrayList<>();
+            lore.add(plugin.getConfigManager().getMessage("lore-separator"));
+            
+            boolean hasPurchased = section.isOneTime() && 
+                plugin.getPlayerDataManager().hasPurchased(player.getUniqueId(), shop.getId(), section.getId(), slot);
+            
+            if (hasPurchased) {
+                lore.add(plugin.getConfigManager().getMessage("lore-already-bought"));
+            } else {
+                if (shopItem.getBuyPrice() > 0) {
+                    lore.add(plugin.getConfigManager().getMessage("lore-buy",
+                        "{amount}", String.valueOf(shopItem.getAmount()),
+                        "{price}", String.format("%.2f", shopItem.getBuyPrice())));
+                    lore.add(plugin.getConfigManager().getMessage("lore-buy-stack",
+                        "{price}", String.format("%.2f", shopItem.getBuyPrice() * 64)));
+                } else {
+                    lore.add(plugin.getConfigManager().getMessage("lore-buy-disabled"));
+                }
+                
+                if (shopItem.getSellPrice() > 0) {
+                    lore.add(plugin.getConfigManager().getMessage("lore-sell",
+                        "{amount}", String.valueOf(shopItem.getAmount()),
+                        "{price}", String.format("%.2f", shopItem.getSellPrice())));
+                    lore.add(plugin.getConfigManager().getMessage("lore-sell-stack",
+                        "{price}", String.format("%.2f", shopItem.getSellPrice() * 64)));
+                } else {
+                    lore.add(plugin.getConfigManager().getMessage("lore-sell-disabled"));
+                }
+            }
+            
+            meta.setLore(lore);
+            item.setItemMeta(meta);
+        }
+        
+        return item;
     }
     
     private ItemStack createBackButton() {
@@ -87,9 +137,9 @@ public class SectionGUI extends InventoryGUI {
             .build();
     }
     
-    private void handleClick(org.bukkit.event.inventory.InventoryClickEvent event, ShopItem shopItem, Player player) {
+    private void handleClick(org.bukkit.event.inventory.InventoryClickEvent event, ShopItem shopItem, Player player, int slot) {
         if (shopItem.getType() == ItemType.ITEM) {
-            handleItemTransaction(event, shopItem, player);
+            handleItemTransaction(event, shopItem, player, slot);
         } else if (shopItem.getType() == ItemType.COMMAND) {
             plugin.getConfigManager().playSound(player, "click");
             for (String command : shopItem.getCommands()) {
@@ -100,9 +150,15 @@ public class SectionGUI extends InventoryGUI {
         }
     }
     
-    private void handleItemTransaction(org.bukkit.event.inventory.InventoryClickEvent event, ShopItem shopItem, Player player) {
+    private void handleItemTransaction(org.bukkit.event.inventory.InventoryClickEvent event, ShopItem shopItem, Player player, int slot) {
         Economy economy = plugin.getEconomy();
         if (economy == null) return;
+        
+        if (section.isOneTime() && plugin.getPlayerDataManager().hasPurchased(player.getUniqueId(), shop.getId(), section.getId(), slot)) {
+            plugin.getConfigManager().playSound(player, "error");
+            player.sendMessage(plugin.getConfigManager().getMessage("already-purchased"));
+            return;
+        }
         
         boolean isShiftClick = event.isShiftClick();
         int multiplier = isShiftClick ? 64 : 1;
@@ -131,18 +187,29 @@ public class SectionGUI extends InventoryGUI {
             
             economy.withdrawPlayer(player, totalPrice);
             
-            ItemStack itemToGive = createItemStack(shopItem).clone();
+            ItemStack itemToGive = createRawItem(shopItem);
             itemToGive.setAmount(shopItem.getAmount() * multiplier);
             player.getInventory().addItem(itemToGive);
             
+            if (section.isOneTime()) {
+                plugin.getPlayerDataManager().recordPurchase(player.getUniqueId(), shop.getId(), section.getId(), slot);
+                this.decorate(player);
+            }
+            
             plugin.getConfigManager().playSound(player, "buy-success");
+            
+            String itemName = XMaterial.matchXMaterial(shopItem.getMaterial())
+                .map(xm -> xm.toString().replace("_", " ").toLowerCase())
+                .orElse("item");
+            itemName = itemName.substring(0, 1).toUpperCase() + itemName.substring(1);
+            
             player.sendMessage(plugin.getConfigManager().getMessage("purchase-success",
                 "{amount}", String.valueOf(shopItem.getAmount() * multiplier),
-                "{item}", shopItem.getName(),
+                "{item}", itemName,
                 "{price}", String.format("%.2f", totalPrice)));
             
             plugin.getTransactionLogger().log("BUY", player, shop.getId(), section.getId(), 
-                shopItem.getName(), shopItem.getAmount() * multiplier, totalPrice);
+                itemName, shopItem.getAmount() * multiplier, totalPrice);
             
         } else if (event.isRightClick()) {
             if (shopItem.getSellPrice() <= 0) {
@@ -169,14 +236,32 @@ public class SectionGUI extends InventoryGUI {
             economy.depositPlayer(player, totalPrice);
             
             plugin.getConfigManager().playSound(player, "sell-success");
+            
+            String itemName = XMaterial.matchXMaterial(shopItem.getMaterial())
+                .map(xm -> xm.toString().replace("_", " ").toLowerCase())
+                .orElse("item");
+            itemName = itemName.substring(0, 1).toUpperCase() + itemName.substring(1);
+            
             player.sendMessage(plugin.getConfigManager().getMessage("sell-success",
                 "{amount}", String.valueOf(itemsToSell),
-                "{item}", shopItem.getName(),
+                "{item}", itemName,
                 "{price}", String.format("%.2f", totalPrice)));
             
             plugin.getTransactionLogger().log("SELL", player, shop.getId(), section.getId(), 
-                shopItem.getName(), itemsToSell, totalPrice);
+                itemName, itemsToSell, totalPrice);
         }
+    }
+    
+    private ItemStack createRawItem(ShopItem shopItem) {
+        ItemStack item = XMaterial.matchXMaterial(shopItem.getMaterial())
+            .map(XMaterial::parseItem)
+            .orElse(XMaterial.STONE.parseItem());
+            
+        if (item == null) {
+            item = new ItemStack(Material.STONE);
+        }
+        
+        return item;
     }
     
     private boolean hasInventorySpace(Player player) {

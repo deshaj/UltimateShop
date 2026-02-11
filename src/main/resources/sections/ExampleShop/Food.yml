@@ -1,53 +1,228 @@
-title: "&#FF6347Food Items"
-size: 27
+title: "&#FFD700✦ Food & Drinks ✦"
+size: 54
+one-time: false
 
 back-button:
   enabled: true
-  slot: 22
+  slot: 49
 
 items:
   apple:
-    slot: 11
+    slot: 10
     type: ITEM
     material: APPLE
-    amount: 1
-    name: "&cApple"
-    lore:
-      - "&7A delicious apple"
-      - ""
-      - "&aLeft-Click: &7Buy 1 for &e$10"
-      - "&aRight-Click: &7Sell 1 for &e$5"
-      - "&aShift-Click: &7Buy/Sell 64"
+    amount: 16
     prices:
       buy: 10
       sell: 5
       
   bread:
-    slot: 13
+    slot: 11
     type: ITEM
     material: BREAD
-    amount: 1
-    name: "&6Bread"
-    lore:
-      - "&7Fresh baked bread"
-      - ""
-      - "&aLeft-Click: &7Buy 1 for &e$15"
-      - "&aRight-Click: &7Sell 1 for &e$7"
+    amount: 16
     prices:
       buy: 15
       sell: 7
       
   cooked_beef:
-    slot: 15
+    slot: 12
     type: ITEM
     material: COOKED_BEEF
+    amount: 16
+    prices:
+      buy: 25
+      sell: 12
+      
+  golden_apple:
+    slot: 13
+    type: ITEM
+    material: GOLDEN_APPLE
     amount: 1
-    name: "&cSteak"
-    lore:
-      - "&7Cooked to perfection"
-      - ""
-      - "&aLeft-Click: &7Buy 1 for &e$20"
-      - "&cSelling: &7Disabled"
+    prices:
+      buy: 100
+      sell: -1
+      
+  cake:
+    slot: 14
+    type: ITEM
+    material: CAKE
+    amount: 1
+    prices:
+      buy: 50
+      sell: 25
+      
+  pumpkin_pie:
+    slot: 15
+    type: ITEM
+    material: PUMPKIN_PIE
+    amount: 8
     prices:
       buy: 20
+      sell: 10
+</create>
+
+<create path="src/main/resources/sections/ExampleShop/Blocks.yml">
+title: "&#FFD700✦ Basic Blocks ✦"
+size: 54
+one-time: false
+
+back-button:
+  enabled: true
+  slot: 49
+
+items:
+  stone:
+    slot: 10
+    type: ITEM
+    material: STONE
+    amount: 64
+    prices:
+      buy: 10
+      sell: 5
+      
+  dirt:
+    slot: 11
+    type: ITEM
+    material: DIRT
+    amount: 64
+    prices:
+      buy: 5
+      sell: 2
+      
+  grass_block:
+    slot: 12
+    type: ITEM
+    material: GRASS_BLOCK
+    amount: 64
+    prices:
+      buy: 8
+      sell: 4
+      
+  oak_log:
+    slot: 13
+    type: ITEM
+    material: OAK_LOG
+    amount: 64
+    prices:
+      buy: 20
+      sell: 10
+      
+  cobblestone:
+    slot: 14
+    type: ITEM
+    material: COBBLESTONE
+    amount: 64
+    prices:
+      buy: 8
+      sell: 4
+      
+  sand:
+    slot: 15
+    type: ITEM
+    material: SAND
+    amount: 64
+    prices:
+      buy: 12
+      sell: 6
+</create>
+
+<update path="src/main/resources/sections/GemShop/Treasures.yml">
+title: "&#00FFFF✦ Treasures & Gems ✦"
+size: 54
+one-time: true
+
+back-button:
+  enabled: true
+  slot: 49
+
+items:
+  diamond:
+    slot: 11
+    type: ITEM
+    material: DIAMOND
+    amount: 1
+    prices:
+      buy: 500
+      sell: -1
+      
+  emerald:
+    slot: 12
+    type: ITEM
+    material: EMERALD
+    amount: 1
+    prices:
+      buy: 750
+      sell: -1
+      
+  gold_ingot:
+    slot: 13
+    type: ITEM
+    material: GOLD_INGOT
+    amount: 1
+    prices:
+      buy: 200
+      sell: -1
+      
+  iron_ingot:
+    slot: 14
+    type: ITEM
+    material: IRON_INGOT
+    amount: 1
+    prices:
+      buy: 100
+      sell: -1
+      
+  nether_star:
+    slot: 15
+    type: ITEM
+    material: NETHER_STAR
+    amount: 1
+    prices:
+      buy: 5000
+      sell: -1
+      
+  netherite_ingot:
+    slot: 20
+    type: ITEM
+    material: NETHERITE_INGOT
+    amount: 1
+    prices:
+      buy: 2500
+      sell: -1
+      
+  enchanted_golden_apple:
+    slot: 21
+    type: ITEM
+    material: ENCHANTED_GOLDEN_APPLE
+    amount: 1
+    prices:
+      buy: 1000
+      sell: -1
+      
+  totem_of_undying:
+    slot: 22
+    type: ITEM
+    material: TOTEM_OF_UNDYING
+    amount: 1
+    prices:
+      buy: 3000
+      sell: -1
+      
+  dragon_egg:
+    slot: 23
+    type: ITEM
+    material: DRAGON_EGG
+    amount: 1
+    prices:
+      buy: 10000
+      sell: -1
+      
+  elytra:
+    slot: 24
+    type: ITEM
+    material: ELYTRA
+    amount: 1
+    prices:
+      buy: 2000
       sell: -1

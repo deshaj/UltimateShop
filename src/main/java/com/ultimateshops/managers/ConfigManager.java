@@ -73,16 +73,29 @@ public class ConfigManager {
         return config.getBoolean("debug", false);
     }
     
-    public boolean soundsEnabled() {
-        return config.getBoolean("sounds.enabled", true);
-    }
-    
-    public void playSound(Player player, String soundKey) {
-        if (!soundsEnabled()) return;
+    public void playSound(Player player, String type) {
+        XSound sound = null;
         
-        String soundName = config.getString("sounds." + soundKey);
-        if (soundName == null) return;
+        switch (type.toLowerCase()) {
+            case "gui-open":
+                sound = XSound.BLOCK_CHEST_OPEN;
+                break;
+            case "buy-success":
+                sound = XSound.ENTITY_EXPERIENCE_ORB_PICKUP;
+                break;
+            case "sell-success":
+                sound = XSound.ENTITY_PLAYER_LEVELUP;
+                break;
+            case "error":
+                sound = XSound.ENTITY_VILLAGER_NO;
+                break;
+            case "click":
+                sound = XSound.UI_BUTTON_CLICK;
+                break;
+        }
         
-        XSound.matchXSound(soundName).ifPresent(xSound -> xSound.play(player));
+        if (sound != null) {
+            sound.play(player, 1.0f, 1.0f);
+        }
     }
 }

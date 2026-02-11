@@ -1,0 +1,98 @@
+title: "&#FFFFFF✦ Tools & Equipment ✦"
+size: 54
+one-time: true
+
+back-button:
+  enabled: true
+  slot: 49
+
+items:
+  diamond_pickaxe:
+    slot: 10
+    type: ITEM
+    material: DIAMOND_PICKAXE
+    amount: 1
+    prices:
+      buy: 1000
+      sell: -1
+      
+  diamond_axe:
+    slot: 11
+    type: ITEM
+    material: DIAMOND_AXE
+    amount: 1
+    prices:
+      buy: 1000
+      sell: -1
+      
+  diamond_shovel:
+    slot: 12
+    type: ITEM
+    material: DIAMOND_SHOVEL
+    amount: 1
+    prices:
+      buy: 500
+      sell: -1
+      
+  diamond_sword:
+    slot: 13
+    type: ITEM
+    material: DIAMOND_SWORD
+    amount: 1
+    prices:
+      buy: 800
+      sell: -1
+      
+  diamond_hoe:
+    slot: 14
+    type: ITEM
+    material: DIAMOND_HOE
+    amount: 1
+    prices:
+      buy: 500
+      sell: -1
+      
+  shears:
+    slot: 15
+    type: ITEM
+    material: SHEARS
+    amount: 1
+    prices:
+      buy: 100
+      sell: -1
+      
+  flint_and_steel:
+    slot: 20
+    type: ITEM
+    material: FLINT_AND_STEEL
+    amount: 1
+    prices:
+      buy: 50
+      sell: -1
+      
+  fishing_rod:
+    slot: 21
+    type: ITEM
+    material: FISHING_ROD
+    amount: 1
+    prices:
+      buy: 150
+      sell: -1
+      
+  bow:
+    slot: 22
+    type: ITEM
+    material: BOW
+    amount: 1
+    prices:
+      buy: 200
+      sell: -1
+      
+  crossbow:
+    slot: 23
+    type: ITEM
+    material: CROSSBOW
+    amount: 1
+    prices:
+      buy: 300
+      sell: -1

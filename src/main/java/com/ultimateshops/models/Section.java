@@ -10,6 +10,7 @@ public class Section {
     private String shopId;
     private String title;
     private int size;
+    private boolean oneTime;
     private boolean backButtonEnabled;
     private int backButtonSlot;
     private Map<Integer, ShopItem> items = new HashMap<>();

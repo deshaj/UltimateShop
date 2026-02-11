@@ -31,37 +31,30 @@ public class ShopManager {
         shops.clear();
         commandMap.clear();
         
-        File shopsDir = new File(plugin.getDataFolder(), "shops");
-        if (!shopsDir.exists()) {
-            shopsDir.mkdirs();
-            plugin.saveResource("shops/ExampleShop.yml", false);
+        ConfigurationSection shopsSection = plugin.getConfig().getConfigurationSection("shops");
+        if (shopsSection == null) {
+            plugin.getLogger().warning("No shops configured in config.yml!");
+            return;
         }
         
-        File[] shopFiles = shopsDir.listFiles((dir, name) -> name.endsWith(".yml"));
-        if (shopFiles == null) return;
-        
-        for (File file : shopFiles) {
-            loadShop(file);
+        for (String shopId : shopsSection.getKeys(false)) {
+            ConfigurationSection shopSection = shopsSection.getConfigurationSection(shopId);
+            if (shopSection != null) {
+                Shop shop = new Shop();
+                shop.setId(shopId);
+                shop.setDisplayName(ColorUtil.translate(shopSection.getString("display-name", shopId)));
+                shop.setInventoryId(shopSection.getString("inventory", shopId));
+                shop.setCommands(shopSection.getStringList("commands"));
+                
+                shops.put(shopId, shop);
+                
+                for (String cmd : shop.getCommands()) {
+                    commandMap.put(cmd.toLowerCase(), shopId);
+                }
+            }
         }
         
-        plugin.getLogger().info("Loaded " + shops.size() + " shops");
-    }
-    
-    private void loadShop(File file) {
-        YamlConfiguration config = YamlConfiguration.loadConfiguration(file);
-        
-        Shop shop = new Shop();
-        shop.setId(config.getString("id", ""));
-        shop.setDisplayName(ColorUtil.translate(config.getString("display-name", "")));
-        shop.setInventoryId(config.getString("inventory", ""));
-        shop.setSize(config.getInt("size", 54));
-        shop.setCommands(config.getStringList("commands"));
-        
-        shops.put(shop.getId(), shop);
-        
-        for (String cmd : shop.getCommands()) {
-            commandMap.put(cmd.toLowerCase(), shop.getId());
-        }
+        plugin.getLogger().info("Loaded " + shops.size() + " shops from config.yml");
     }
     
     public void loadInventories() {
@@ -71,6 +64,9 @@ public class ShopManager {
         if (!invDir.exists()) {
             invDir.mkdirs();
             plugin.saveResource("inventories/ExampleShop.yml", false);
+            plugin.saveResource("inventories/GemShop.yml", false);
+            plugin.saveResource("inventories/BlockShop.yml", false);
+            plugin.saveResource("inventories/ToolShop.yml", false);
         }
         
         File[] invFiles = invDir.listFiles((dir, name) -> name.endsWith(".yml"));
@@ -132,8 +128,6 @@ public class ShopManager {
         
         item.setMaterial(section.getString("material", "STONE"));
         item.setAmount(section.getInt("amount", 1));
-        item.setName(section.getString("name", ""));
-        item.setLore(section.getStringList("lore"));
         item.setSectionId(section.getString("section", ""));
         item.setCommands(section.getStringList("commands"));
         
@@ -153,8 +147,6 @@ public class ShopManager {
         cloned.setType(item.getType());
         cloned.setMaterial(item.getMaterial());
         cloned.setAmount(item.getAmount());
-        cloned.setName(item.getName());
-        cloned.setLore(new ArrayList<>(item.getLore()));
         cloned.setSectionId(item.getSectionId());
         cloned.setCommands(new ArrayList<>(item.getCommands()));
         cloned.setBuyPrice(item.getBuyPrice());

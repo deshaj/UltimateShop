@@ -1,0 +1,62 @@
+title: "&#8B4513✦ Building Blocks ✦"
+size: 54
+one-time: false
+
+back-button:
+  enabled: true
+  slot: 49
+
+items:
+  bricks:
+    slot: 10
+    type: ITEM
+    material: BRICKS
+    amount: 64
+    prices:
+      buy: 50
+      sell: 25
+      
+  stone_bricks:
+    slot: 11
+    type: ITEM
+    material: STONE_BRICKS
+    amount: 64
+    prices:
+      buy: 40
+      sell: 20
+      
+  oak_planks:
+    slot: 12
+    type: ITEM
+    material: OAK_PLANKS
+    amount: 64
+    prices:
+      buy: 30
+      sell: 15
+      
+  glass:
+    slot: 13
+    type: ITEM
+    material: GLASS
+    amount: 64
+    prices:
+      buy: 20
+      sell: 10
+      
+  white_concrete:
+    slot: 14
+    type: ITEM
+    material: WHITE_CONCRETE
+    amount: 64
+    prices:
+      buy: 45
+      sell: 22
+      
+  smooth_stone:
+    slot: 15
+    type: ITEM
+    material: SMOOTH_STONE
+    amount: 64
+    prices:
+      buy: 35
+      sell: 17

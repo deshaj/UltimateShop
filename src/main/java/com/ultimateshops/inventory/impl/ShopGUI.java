@@ -10,6 +10,7 @@ import com.ultimateshops.models.Section;
 import com.ultimateshops.models.Shop;
 import com.ultimateshops.models.ShopInventory;
 import com.ultimateshops.models.ShopItem;
+import com.ultimateshops.utils.ColorUtil;
 import com.ultimateshops.utils.ItemBuilder;
 import net.milkbowl.vault.economy.Economy;
 import org.bukkit.Bukkit;
@@ -18,6 +19,9 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.InventoryOpenEvent;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.ItemMeta;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 
 public class ShopGUI extends InventoryGUI {
@@ -62,11 +66,39 @@ public class ShopGUI extends InventoryGUI {
     }
     
     private ItemStack createItemStack(ShopItem shopItem) {
-        return new ItemBuilder(shopItem.getMaterial())
-            .amount(shopItem.getAmount())
-            .name(shopItem.getName())
-            .lore(shopItem.getLore())
-            .build();
+        ItemStack item = XMaterial.matchXMaterial(shopItem.getMaterial())
+            .map(XMaterial::parseItem)
+            .orElse(XMaterial.STONE.parseItem());
+            
+        if (item == null) {
+            item = new ItemStack(Material.STONE);
+        }
+        
+        item.setAmount(shopItem.getAmount());
+        
+        ItemMeta meta = item.getItemMeta();
+        if (meta != null) {
+            if (shopItem.getType() == ItemType.SECTION) {
+                meta.setDisplayName(ColorUtil.translate("&#FFD700" + shopItem.getSectionId()));
+                List<String> lore = new ArrayList<>();
+                lore.add("");
+                lore.add(plugin.getConfigManager().getMessage("lore-click-action"));
+                meta.setLore(lore);
+            } else if (shopItem.getType() == ItemType.FILLER) {
+                meta.setDisplayName(" ");
+            } else if (shopItem.getType() == ItemType.COMMAND) {
+                String itemName = item.getType().toString().replace("_", " ").toLowerCase();
+                itemName = itemName.substring(0, 1).toUpperCase() + itemName.substring(1);
+                meta.setDisplayName(ColorUtil.translate("&#00FF00" + itemName));
+                List<String> lore = new ArrayList<>();
+                lore.add(plugin.getConfigManager().getMessage("lore-separator"));
+                lore.add(ColorUtil.translate("&eClick to receive"));
+                meta.setLore(lore);
+            }
+            item.setItemMeta(meta);
+        }
+        
+        return item;
     }
     
     private void handleClick(org.bukkit.event.inventory.InventoryClickEvent event, ShopItem shopItem, Player player) {
@@ -129,13 +161,19 @@ public class ShopGUI extends InventoryGUI {
             player.getInventory().addItem(itemToGive);
             
             plugin.getConfigManager().playSound(player, "buy-success");
+            
+            String itemName = XMaterial.matchXMaterial(shopItem.getMaterial())
+                .map(xm -> xm.toString().replace("_", " ").toLowerCase())
+                .orElse("item");
+            itemName = itemName.substring(0, 1).toUpperCase() + itemName.substring(1);
+            
             player.sendMessage(plugin.getConfigManager().getMessage("purchase-success",
                 "{amount}", String.valueOf(shopItem.getAmount() * multiplier),
-                "{item}", shopItem.getName(),
+                "{item}", itemName,
                 "{price}", String.format("%.2f", totalPrice)));
             
             plugin.getTransactionLogger().log("BUY", player, shop.getId(), "Shop", 
-                shopItem.getName(), shopItem.getAmount() * multiplier, totalPrice);
+                itemName, shopItem.getAmount() * multiplier, totalPrice);
             
         } else if (event.isRightClick()) {
             if (shopItem.getSellPrice() <= 0) {
@@ -162,13 +200,19 @@ public class ShopGUI extends InventoryGUI {
             economy.depositPlayer(player, totalPrice);
             
             plugin.getConfigManager().playSound(player, "sell-success");
+            
+            String itemName = XMaterial.matchXMaterial(shopItem.getMaterial())
+                .map(xm -> xm.toString().replace("_", " ").toLowerCase())
+                .orElse("item");
+            itemName = itemName.substring(0, 1).toUpperCase() + itemName.substring(1);
+            
             player.sendMessage(plugin.getConfigManager().getMessage("sell-success",
                 "{amount}", String.valueOf(itemsToSell),
-                "{item}", shopItem.getName(),
+                "{item}", itemName,
                 "{price}", String.format("%.2f", totalPrice)));
             
             plugin.getTransactionLogger().log("SELL", player, shop.getId(), "Shop", 
-                shopItem.getName(), itemsToSell, totalPrice);
+                itemName, itemsToSell, totalPrice);
         }
     }
     

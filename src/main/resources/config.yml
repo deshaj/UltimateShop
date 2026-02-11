@@ -1,10 +1,31 @@
 debug: false
 prefix: "&8[&#4AF3FF UltimateShops &8]&r"
 
-sounds:
-  enabled: true
-  gui-open: "BLOCK_CHEST_OPEN"
-  buy-success: "ENTITY_PLAYER_LEVELUP"
-  sell-success: "ENTITY_EXPERIENCE_ORB_PICKUP"
-  error: "ENTITY_VILLAGER_NO"
-  click: "UI_BUTTON_CLICK"
+shops:
+  ExampleShop:
+    display-name: "&#FFD700Example Shop"
+    inventory: ExampleShop
+    commands:
+      - exampleshop
+      - eshop
+      
+  GemShop:
+    display-name: "&#00FFFFGem Shop"
+    inventory: GemShop
+    commands:
+      - gemshop
+      - gems
+      
+  BlockShop:
+    display-name: "&#8B4513Block Shop"
+    inventory: BlockShop
+    commands:
+      - blockshop
+      - blocks
+      
+  ToolShop:
+    display-name: "&#FFFFFFTool Shop"
+    inventory: ToolShop
+    commands:
+      - toolshop
+      - tools

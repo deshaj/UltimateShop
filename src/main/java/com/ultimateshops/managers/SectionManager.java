@@ -27,9 +27,17 @@ public class SectionManager {
         File sectionsDir = new File(plugin.getDataFolder(), "sections");
         if (!sectionsDir.exists()) {
             sectionsDir.mkdirs();
-            File exampleDir = new File(sectionsDir, "ExampleShop");
-            exampleDir.mkdirs();
+            new File(sectionsDir, "ExampleShop").mkdirs();
+            new File(sectionsDir, "GemShop").mkdirs();
+            new File(sectionsDir, "BlockShop").mkdirs();
+            new File(sectionsDir, "ToolShop").mkdirs();
+            
             plugin.saveResource("sections/ExampleShop/Food.yml", false);
+            plugin.saveResource("sections/ExampleShop/Blocks.yml", false);
+            plugin.saveResource("sections/GemShop/Treasures.yml", false);
+            plugin.saveResource("sections/BlockShop/Building.yml", false);
+            plugin.saveResource("sections/BlockShop/Decorative.yml", false);
+            plugin.saveResource("sections/ToolShop/Tools.yml", false);
         }
         
         loadSectionsFromDirectory(sectionsDir);
@@ -61,6 +69,7 @@ public class SectionManager {
         section.setShopId(shopId);
         section.setTitle(ColorUtil.translate(config.getString("title", "Section")));
         section.setSize(config.getInt("size", 27));
+        section.setOneTime(config.getBoolean("one-time", false));
         
         ConfigurationSection backSection = config.getConfigurationSection("back-button");
         if (backSection != null) {
@@ -98,8 +107,6 @@ public class SectionManager {
         
         item.setMaterial(section.getString("material", "STONE"));
         item.setAmount(section.getInt("amount", 1));
-        item.setName(section.getString("name", ""));
-        item.setLore(section.getStringList("lore"));
         item.setSectionId(section.getString("section", ""));
         item.setCommands(section.getStringList("commands"));
         
